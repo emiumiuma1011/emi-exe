@@ -1,114 +1,367 @@
 <!doctype html>
 <html lang="zh-CN">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dcefe9">
 <title>EMI.EXE · 七站夜行</title>
-<body style="margin:0;background:#f7f5ee">
-<div id="emi-night">
-  <header>
-    <div class="stamp"><svg viewBox="0 0 42 40" aria-hidden="true"><path d="M5 5h5V1h4v4h14V1h4v4h5v4h3v18h-4v4H6v-4H2V9h3zM5 34h32v4H5z" fill="currentColor"/><path fill="#d6f4b8" d="M8 11h26v14H8z"/><path d="M14 15h4v6h-4zm10 0h4v6h-4z" fill="currentColor"/></svg><b>EMI.EXE</b><span>七站夜行</span></div>
-    <div class="navhead"><button data-do="prev" aria-label="上一站"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button><span class="where"></span><button data-do="next" aria-label="下一站"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button></div>
-  </header>
-  <main>
-    <div class="showcase">
-      <div class="viewport"><canvas aria-label="旋转和缩放立体模型，点选站内居民可单独查看"></canvas><div class="notice" hidden></div></div>
-      <div class="tools">
-        <button data-do="orbit" aria-label="自动旋转" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4.5 9c-5.8 6 6.6 9.6 14 6.2 5.9-2.8 1.6-6.7-2.6-7.1M5 5v4H1"/><path d="m11 13 0-10m-2 2 2-2 2 2M11 19v2"/></svg></button>
-        <div class="zoom"><button data-do="minus" aria-label="缩小">−</button><button data-do="fit" aria-label="还原视角">100%</button><button data-do="plus" aria-label="放大">+</button></div>
-        <button data-do="reset" aria-label="还原视角"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M4 15v5h5"/><circle cx="12" cy="12" r="3"/></svg></button>
-      </div>
-    </div>
-    <aside>
-      <div class="text" aria-live="polite"><div class="episode"></div><h2></h2><div class="tale"></div></div>
-      <div class="cast" aria-label="模型选择">
-        <button data-model="0"><img alt=""><span></span></button>
-        <button data-model="1"><img alt=""><span></span></button>
-        <button data-model="2"><img alt=""><span></span></button>
-      </div>
-      <div class="savebar"><button data-do="save"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>保存当前模型 <small>GLB</small></button></div>
-    </aside>
-  </main>
-  <nav aria-label="七站夜行路线"></nav>
-</div>
-<style>
-#emi-night{--ink:#223b34;--soft:#55675f;--accent:#186853;--base:#e0eee0;--line:#263f341c;container-type:inline-size;color:var(--ink);overflow:hidden;isolation:isolate;min-width:0;font:14px/1.55 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;background:radial-gradient(ellipse at 35% 47%,var(--base),transparent 65%),#f7f5ee}
-#emi-night *{box-sizing:border-box}
-#emi-night button{background:none;font:inherit;color:inherit;cursor:pointer;border:0;margin:0;padding:0;display:flex;align-items:center;justify-content:center;transition:background .18s,transform .18s,border-color .18s}
-#emi-night button:hover{background:#fff9}
-#emi-night button:active{transform:scale(.96)}
-#emi-night button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-#emi-night button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#emi-night header,#emi-night main,#emi-night nav{max-width:1600px;margin:auto;width:100%}
-#emi-night header,#emi-night .navhead,#emi-night .stamp,#emi-night .tools,#emi-night .zoom,#emi-night .savebar{display:flex;align-items:center}
-#emi-night header{justify-content:space-between;padding:20px 4.2% 6px}
-#emi-night .stamp{gap:10px}
-#emi-night .stamp svg{width:39px}
-#emi-night .stamp b{letter-spacing:-1.35px;font:1000 24px "Arial Black",Arial,sans-serif}
-#emi-night .stamp span{font-weight:700;font-size:15px;letter-spacing:.12em;margin-left:7px;padding-left:16px;border-left:1px solid #203a3644}
-#emi-night .navhead{gap:10px}
-#emi-night .where,#emi-night .episode,#emi-night small,#emi-night .zoom [data-do=fit]{font-family:Consolas,"Courier New",monospace;font-weight:700;letter-spacing:.025em}
-#emi-night .navhead button,#emi-night .tools>button,#emi-night .zoom{background:#fffcf5d9;border:1px solid #273e3226;border-radius:50px;box-shadow:0 2px 3px #2b3e2908}
-#emi-night .navhead button,#emi-night .tools button{width:38px;height:38px}
-#emi-night main{display:grid;grid-template-columns:minmax(0,1fr) minmax(268px,28%);padding:0 4.5% 0 2.5%;align-items:center;gap:2%}
-#emi-night .showcase{min-width:0}
-#emi-night .viewport{width:100%;position:relative;height:clamp(398px,45cqw,735px)}
-#emi-night canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none}
-#emi-night canvas:active{cursor:grabbing}
-#emi-night .notice{position:absolute;inset:40% 12% auto;text-align:center}
-#emi-night .tools{gap:9px;justify-content:center;position:relative;margin-top:-4px}
-#emi-night .tools button{border-radius:50px}
-#emi-night .tools .zoom button{font-size:21px}
-#emi-night .tools .zoom [data-do=fit]{font-size:14px;width:52px}
-#emi-night [data-do=orbit][aria-pressed=true],#emi-night [data-do=save]{background:var(--ink);color:#fffdf4}
-#emi-night [data-do=save]:hover,#emi-night [data-do=orbit]:hover{background:var(--accent);color:white}
-#emi-night aside{min-width:0;padding:12px 0}
-#emi-night .episode{display:flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.04em;color:var(--accent)}
-#emi-night .episode:before{content:"";width:8px;height:8px;background:var(--accent);border-radius:2px}
-#emi-night h2{font-size:clamp(29px,3.18cqw,51px);font-weight:850;line-height:1.24;letter-spacing:-.046em;margin:13px 0 17px}
-#emi-night .tale{font-size:clamp(15px,1.28cqw,19px);line-height:1.88;color:var(--soft);min-height:5.64em;text-wrap:pretty}
-#emi-night .cast{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0}
-#emi-night .cast button{min-width:0;border-radius:15px;flex-direction:column;background:#fffcf780;border:1.5px solid #344a401f;font-weight:600;font-size:14px;padding:6px 0 8px;gap:3px}
-#emi-night .cast img{display:block;object-fit:contain;width:100%;height:clamp(59px,6.6cqw,107px)}
-#emi-night .cast button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 .6px var(--accent);background:#ffffffd9;color:var(--accent)}
-#emi-night .cast button:hover{background:#fff}
-#emi-night .savebar button{width:100%;border-radius:14px;font-size:14px;gap:10px;padding:13px 10px;font-weight:600}
-#emi-night small{background:#ffffff24;padding:1px 6px;border-radius:5px;font-size:12px}
-#emi-night nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:clamp(24px,3cqw,52px) 3% 27px}
-#emi-night nav button{flex-direction:column;gap:9px;font-size:clamp(12px,1.14cqw,17px);font-weight:500;color:var(--soft);position:relative;line-height:1.4;padding:6px 0;border-radius:12px}
-#emi-night nav button:before{content:"";position:absolute;top:21px;height:2px;left:0;right:0;background:#384b4333}
-#emi-night nav button:first-child:before{left:50%}
-#emi-night nav button:last-child:before{right:50%}
-#emi-night nav b{display:flex;justify-content:center;align-items:center;z-index:1;font:700 14px Consolas,monospace;background:#faf9f2;border:1px solid #abb9ae;color:#52645c;width:32px;height:32px;border-radius:50%}
-#emi-night nav button[aria-current=true]{font-weight:750;color:var(--ink)}
-#emi-night nav button[aria-current=true] b{border-color:var(--accent);background:var(--accent);color:white;box-shadow:0 0 0 4px var(--base)}
-@container (max-width:875px){
- #emi-night main{padding:0 3%;grid-template-columns:minmax(0,1fr) 238px;gap:1%}
- #emi-night .viewport{height:clamp(323px,46cqw,396px)}
- #emi-night .cast{margin:16px 0}
- #emi-night h2{font-size:26px}
- #emi-night .tale{font-size:14px}
- #emi-night nav{padding:20px 1% 24px}
- #emi-night nav button{font-size:12px}
+<style>*{box-sizing:border-box}
+html{color-scheme:light;background:#dbece9}
+body,h1,h2,p,dl,dd{margin:0}
+body{font:1rem/1.65 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#emi-night{
+  --ink:#152f3c;--copy:#324c58;--base:#d9ebd4;--accent:#116451;
+  --edge:rgba(255,255,255,.86);--tile:rgba(255,255,255,.36);
+  --sheen:linear-gradient(125deg,rgba(255,255,255,.67),rgba(255,255,255,.32) 70%,rgba(255,255,255,.44));
+  --shadow:0 18px 48px -16px #34497329,0 4px 14px -6px #53638114,inset 1px 1px 2px #ffffff9c,inset 0 -1px 0 #ffffff4d;
+  --ease:cubic-bezier(.21,.79,.19,1);
+  color:var(--ink);position:relative;isolation:isolate;min-height:100svh;
 }
-@container (max-width:709px){
- #emi-night header{padding:15px 4% 4px}
- #emi-night .stamp{gap:6px}#emi-night .stamp b{font-size:20px}#emi-night .stamp svg{width:30px}#emi-night .stamp span{display:none}
- #emi-night .navhead{gap:6px}#emi-night .where{font-size:12px}
- #emi-night main{display:flex;flex-direction:column;padding:0}
- #emi-night .showcase{width:100%}
- #emi-night .viewport{height:clamp(232px,69cqw,424px)}
- #emi-night .tools{margin-top:0}
- #emi-night aside{width:100%;padding:19px 5% 0}
- #emi-night .text{display:flex;flex-direction:column}#emi-night h2{font-size:26px;margin:6px 0}
- #emi-night .tale{min-height:0;line-height:1.7}
- #emi-night .cast{margin:13px 0;gap:8px}
- #emi-night .cast button{font-size:13px;flex-direction:column;gap:0}
- #emi-night .cast img{height:55px}
- #emi-night nav{padding:12px 4% 20px}
- #emi-night nav span{display:none}
- #emi-night .navhead button,#emi-night .tools button{height:40px;width:40px}
+.sky,.sky svg,.aurora,.sky::before,.sky::after{position:absolute;inset:0;pointer-events:none}
+.sky{
+  z-index:-1;overflow:hidden;
+  background:radial-gradient(ellipse at 51% 3%,#e4ecff 0%,transparent 49%),
+    radial-gradient(ellipse at 84% 67%,#ccd5ff 0%,transparent 57%),
+    linear-gradient(143deg,#b6e8ed,#e6f3ef 49%,#cbdcf1 72%,#e7cfe7);
+}
+.sky::before{
+  content:"";inset:-10%;filter:blur(24px);
+  background:radial-gradient(ellipse 24% 32% at 17% 38%,#fff5cb,transparent),
+    radial-gradient(ellipse 24% 30% at 79% 31%,#ffdadc,transparent),
+    radial-gradient(ellipse 20% 29% at 93% 64%,#ffddb9,transparent),
+    radial-gradient(ellipse 27% 31% at 22% 80%,#82dccf,transparent),
+    radial-gradient(ellipse 20% 42% at 63% 94%,#b6d0ff,transparent);
+}
+.sky::after{
+  content:"";filter:blur(8px);opacity:.76;
+  background:radial-gradient(circle at 1% 29%,#ffffffe0 0 2%,transparent 6%),
+    radial-gradient(circle at 17% 19%,#fffedaa8 0 1%,transparent 4%),
+    radial-gradient(circle at 92% 23%,#fffdfa 0 2%,transparent 7%),
+    radial-gradient(circle at 95% 73%,#fff6e9d4 0 1%,transparent 5%),
+    radial-gradient(circle at 51% 81%,#ffffffc9 0 1%,transparent 5%);
+}
+.aurora{
+  background:radial-gradient(ellipse 42% 55% at 36% 43%,var(--base),transparent 97%);
+  opacity:.74;transition:background-color .3s;
+}
+.sky svg{width:100%;height:100%}
+.glass{
+  background:var(--sheen);border:1px solid var(--edge);
+  -webkit-backdrop-filter:blur(22px) saturate(128%);backdrop-filter:blur(22px) saturate(128%);
+  box-shadow:var(--shadow);
+}
+button{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;min-width:44px;padding:0;margin:0;color:inherit;background:none;
+  font:inherit;border:1px solid transparent;border-radius:99px;cursor:pointer;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  transition:transform .21s var(--ease),background-color .2s,color .2s,box-shadow .2s,border-color .2s;
+}
+button svg,.station svg{
+  width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.85;
+  stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;
+}
+button:focus-visible{outline:3px solid #005788;outline-offset:3px}
+button:active:not(:disabled){transform:scale(.96)}
+button:disabled{cursor:default}
+button[hidden],.notice[hidden]{display:none}
+.layout{
+  width:100%;max-width:1680px;min-height:100svh;margin:auto;
+  display:flex;flex-direction:column;
+  padding:max(env(safe-area-inset-top),clamp(20px,3.4svh,46px)) max(env(safe-area-inset-right),4.3vw) max(env(safe-area-inset-bottom),clamp(22px,4svh,52px)) max(env(safe-area-inset-left),4.3vw);
+  gap:clamp(18px,2.6svh,38px);
+}
+header,h1,.preferences,.tools,.zoom,.navhead,.station,.steps,.dialog-title{display:flex;align-items:center}
+header,.navhead,.dialog-title{justify-content:space-between}
+h1{gap:11px;font-size:1.1rem;line-height:1}
+.brand-icon{display:grid;place-items:center;color:#183c42}
+.brand-icon svg{width:43px;height:41px}
+h1 b{font:1000 clamp(1.4rem,2.1vw,2rem)/1 "Arial Black",Arial,sans-serif;letter-spacing:-.055em}
+.brand-title{font-size:1rem;letter-spacing:.14em;margin-left:7px;padding-left:18px;border-left:1px solid #24485247}
+.preferences{gap:12px}
+.preferences button{font-size:.875rem;line-height:1.2;gap:9px;padding:0 17px;font-weight:600}
+.preferences button svg{width:19px;height:19px}
+.preferences i{position:relative;width:32px;height:19px;border-radius:12px;background:#708792;transition:background .18s}
+.preferences i::after{content:"";position:absolute;top:3px;left:3px;width:13px;height:13px;border-radius:50%;background:white;box-shadow:0 1px 3px #142d464d;transition:transform .2s var(--ease)}
+.preferences [aria-checked=true] i{background:#13675c}
+.preferences [aria-checked=true] i::after{transform:translateX(13px)}
+main{
+  flex:1;display:grid;align-items:center;
+  grid-template-columns:minmax(0,1fr) clamp(345px,30vw,466px);
+  gap:clamp(16px,2.6vw,56px);
+}
+.showcase{min-width:0;display:flex;align-items:center;flex-direction:column}
+.viewport{position:relative;width:100%;height:clamp(365px,min(43vw,87.4svh - 211px),712px)}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.notice{position:absolute;inset:37% 8% auto;padding:20px;line-height:1.7;border-radius:22px;text-align:center}
+#emi-night.unavailable main{display:flex;align-items:center;justify-content:center}
+#emi-night.unavailable .showcase{width:min(100%,560px)}
+#emi-night.unavailable .viewport{height:auto}
+#emi-night.unavailable .notice{position:static}
+#emi-night.unavailable :is(canvas,.tools,aside,nav){display:none}
+.tools{justify-content:center;gap:5px;padding:5px 8px;border-radius:38px;font-weight:600;font-size:.9rem}
+.tools button svg{width:20px;height:20px}
+.tools [data-do=orbit]{padding:0 14px;gap:8px;font-size:.875rem}
+.tools [data-do=orbit] svg{width:23px;height:23px}
+[data-do=orbit][aria-pressed=true]{background:var(--ink);color:white}
+[data-do=orbit][aria-pressed=false] .pause,[data-do=orbit][aria-pressed=true] .play{display:none}
+.zoom{position:relative;padding-inline:7px}
+.zoom::before,.zoom::after{content:"";position:absolute;top:24%;bottom:24%;width:1px;background:#344a593d}
+.zoom::before{left:0}.zoom::after{right:0}
+.zoom button:disabled{color:#62737b}
+[data-do=fit]{width:54px;font-variant-numeric:tabular-nums;font-size:.94rem;font-weight:650}
+aside.glass{
+  --sheen:linear-gradient(133deg,rgba(255,255,255,.75),rgba(255,255,255,.46) 67%,rgba(255,255,255,.62));
+  border-radius:32px;padding:clamp(22px,2.35vw,38px);min-width:0;position:relative;
+}
+.navhead{margin:-5px -4px 9px 0;gap:4px}
+.station{gap:8px;line-height:1.4;font-size:.84rem;font-weight:700;letter-spacing:.08em;color:var(--accent)}
+.station svg{width:19px;height:19px}
+.steps{gap:6px}
+.steps button,.dialog-title button{background:var(--tile);border:1px solid #ffffffec;box-shadow:0 2px 4px #243d5510}
+.steps button svg{width:19px;height:19px;stroke-width:2.2}
+.text h2{font-size:clamp(2rem,3.07vw,3.18rem);font-weight:750;line-height:1.25;letter-spacing:-.044em;text-wrap:balance}
+.episode{font-size:.9rem;line-height:1.55;color:var(--accent);font-weight:650;letter-spacing:.02em;margin-top:8px;display:flex;align-items:center;gap:9px}
+.episode::before{content:"";width:22px;height:2px;background:currentColor;border-radius:4px}
+.tale{color:var(--copy);font-size:clamp(.963rem,1.18vw,1.08rem);line-height:1.86;margin:13px 0 0;text-wrap:pretty;white-space:pre-line;min-height:7.44em}
+.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,.85vw,13px);margin:18px 0 20px}
+.cast button{
+  display:flex;flex-direction:column;border-radius:18px;gap:5px;
+  padding:9px 4px 8px;background:var(--tile);border:1px solid #ffffffc9;
+  min-width:0;font-size:.88rem;font-weight:600;
+}
+.cast img{display:block;object-fit:contain;width:100%;height:clamp(62px,5.5vw,87px);user-select:none;pointer-events:none}
+.cast button[aria-pressed=true]{color:var(--accent);background:#ffffffbc;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent),0 5px 12px #2b5c5010}
+.cast button[aria-pressed=true]::before{content:"";position:absolute;z-index:1;width:16px;height:16px;border-radius:50%;right:6px;top:6px;background:var(--accent)}
+.cast button[aria-pressed=true]::after{content:"";position:absolute;z-index:1;top:10px;right:10px;width:6px;height:3px;border:solid white;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.savebar button{width:100%;gap:10px;border-radius:16px;min-height:52px;background:#183b41;color:#fff;font-weight:600;font-size:.966rem;box-shadow:0 7px 15px #1934441c,inset 0 1px 2px #ffffff38}
+.savebar small{font:650 .75rem/1.4 Consolas,monospace;letter-spacing:.045em;padding:2px 7px;border-radius:6px;background:#ffffff24}
+.savebar [aria-busy=true]{background:#3e575b;cursor:wait}
+.savebar [aria-busy=true] svg{animation:rotate 1s linear infinite}
+nav{display:grid;width:min(100%,1220px);margin:0 auto;grid-template-columns:repeat(7,minmax(0,1fr));padding:10px;gap:5px;border-radius:29px}
+nav button{flex-direction:column;gap:7px;border-radius:20px;line-height:1.4;min-width:0;min-height:84px;padding:10px 1px;color:#2d4856;font-weight:550;font-size:clamp(.8125rem,1.06vw,1rem);text-wrap:balance}
+nav button span span{display:inline-block;max-width:100%}
+nav button svg{width:29px;height:29px;stroke-width:1.62;transition:transform .23s var(--ease)}
+nav button[aria-current=true]{color:var(--accent);font-weight:750;background:#ffffffcb;border-color:var(--edge);box-shadow:0 4px 15px -6px #34556a3d,inset 0 1px 2px #fff}
+nav button[aria-current=true]::after{content:"";width:18px;height:3px;border-radius:9px;background:currentColor;position:absolute;bottom:5px}
+nav button[aria-current=true] svg{transform:translateY(-1px)}
+.feedback{
+  position:fixed;z-index:4;bottom:max(env(safe-area-inset-bottom),18px);left:50%;
+  transform:translate(-50%,8px);border-radius:22px;background:#183740;color:white;
+  width:max-content;max-width:94%;font-size:.905rem;box-shadow:0 7px 25px #1234;
+  opacity:0;transition:opacity .2s,transform .24s var(--ease);pointer-events:none;text-align:center;
+}
+.feedback:not(:empty){opacity:1;transform:translate(-50%,0);padding:10px 21px}
+dialog.glass{
+  --sheen:linear-gradient(130deg,#fffffff5,#f7fcffed);color:var(--ink);
+  width:min(570px,92%);padding:24px 30px 28px;border-radius:26px;max-height:85svh;overscroll-behavior:contain;
+}
+dialog[open]{animation:arrive .24s var(--ease)}
+dialog::backdrop{background:#0f263952;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+body:has(dialog[open]){overflow:hidden}
+.dialog-title{margin-bottom:18px}
+.dialog-title h2{font-size:1.42rem}
+.dialog-title button{background:white}
+dl{display:grid;grid-template-columns:auto 1fr;gap:16px 20px;font-size:.94rem}
+dt{font-weight:700}dd{color:var(--copy)}
+@media (hover:hover){
+  .preferences button:hover,.steps button:hover,.dialog-title button:hover,.tools button:not(:disabled,[aria-pressed=true]):hover,nav button:not([aria-current=true]):hover,.cast button:not([aria-pressed=true]):hover{background-color:#ffffffa6}
+  nav button:hover svg{transform:translateY(-3px)}
+  .cast button:not([aria-pressed=true]):hover{transform:translateY(-2px)}
+  .savebar button:not(:disabled):hover{background:#23535a}
+}
+@keyframes arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:no-preference){
+  aside.glass{animation:arrive .4s var(--ease) both}
+  nav.glass{animation:arrive .38s .055s var(--ease) both}
+}
+@media (max-height:820px) and (min-width:880px){
+ .layout{padding-block:18px;gap:14px}
+ .viewport{height:clamp(343px,min(43vw,100svh - 262px),566px)}
+ aside.glass{padding:21px 25px}
+ .navhead{margin-bottom:5px}.episode{margin-top:5px}
+ .tale{margin-top:10px;line-height:1.75;min-height:7em}
+ .cast{margin:14px 0 16px}.cast img{height:clamp(54px,8svh,70px)}
+ nav{padding:8px}nav button{min-height:75px;gap:5px}
+ .savebar button{min-height:47px}
+}
+@media (max-width:1100px){
+ .layout{padding-inline:2.8vw}main{gap:10px;grid-template-columns:minmax(0,1fr) 324px}
+ aside.glass{padding:21px}.text h2{font-size:1.88rem}.tale{font-size:.94rem}
+ nav{gap:2px;padding-inline:8px}
+}
+@media (max-width:879px){
+ .layout{gap:16px;padding:18px 3.5vw max(18px,env(safe-area-inset-bottom))}
+ header{gap:5px}
+ .brand-icon svg{width:35px;height:35px}h1{gap:7px}
+ main{display:flex;flex-direction:column;justify-content:center;gap:20px}
+ .showcase,aside.glass{width:100%;max-width:680px}
+ .viewport{height:clamp(215px,64vw,453px)}
+ .tools{margin-top:1px}
+ aside.glass{border-radius:26px;padding:19px 22px 21px}
+ .navhead{margin-bottom:3px}
+ .tale{min-height:0;line-height:1.76;margin-top:10px}
+ .cast{margin:16px 0}
+ .cast img{height:clamp(52px,13.5vw,77px)}
+ .cast button{gap:2px;border-radius:16px;padding:7px 3px}
+ .savebar button{min-height:48px}
+ nav{max-width:680px;grid-template-columns:repeat(12,minmax(0,1fr));padding:7px;gap:4px;border-radius:24px}
+ nav button{grid-column:span 3;font-size:.815rem;gap:4px;border-radius:17px;padding:10px 2px 13px}
+ nav button:nth-child(n+5){grid-column:span 4}
+ nav button svg{width:25px;height:25px}
+}
+@media (max-width:600px){
+ .layout{gap:10px;padding-top:max(12px,env(safe-area-inset-top))}
+ main{gap:16px}
+ .brand-title,.preferences [data-do=help] span{display:none}
+ .preferences{gap:6px}.preferences button{padding:0 11px;font-size:.8rem;gap:6px}
+ .preferences [data-do=help]{padding:0}
+ .brand-icon svg{width:31px;height:31px}h1 b{font-size:1.27rem}
+ .tools{padding:4px;gap:3px}.tools [data-do=orbit]{padding:0 10px;gap:6px;font-size:.806rem}
+ .tools [data-do=orbit] svg{width:20px;height:20px}.zoom{padding-inline:2px}
+ [data-do=fit]{font-size:.875rem;width:48px}
+ aside.glass{padding:16px 18px 18px}
+ .navhead{margin-top:-6px}
+ .text h2{font-size:clamp(1.55rem,7vw,1.94rem)}
+ .episode{margin-top:5px;font-size:.84rem}.tale{font-size:.94rem}
+ .cast button{font-size:.84rem}
+ nav{margin-top:4px}nav button{font-size:.785rem}
+ dialog.glass{padding:20px}dl{grid-template-columns:1fr;gap:4px}dd{margin-bottom:8px}
+}
+@media (max-width:355px){
+ .tools [data-do=orbit] span{display:none}
+ .brand-icon svg{width:26px;height:26px}h1{gap:5px}h1 b{font-size:1.13rem}
+ .preferences button{padding-inline:9px}
+ .layout{padding-inline:10px}aside.glass{padding-inline:14px}
+ .cast{gap:6px}
+ nav button{font-size:.75rem}
+}
+#emi-night.solid .glass{
+  background:#f6fafb;border-color:#ccdadb;-webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:0 8px 24px #22374812;animation:none;
+}
+#emi-night.solid button{transition-property:transform,color,box-shadow,border-color}
+#emi-night.solid .cast button,#emi-night.solid .steps button{background:#e5edef;border-color:#cddadd}
+#emi-night.solid .cast button[aria-pressed=true],#emi-night.solid nav button[aria-current=true]{background:#fff;border-color:var(--accent)}
+#emi-night.solid dialog::backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}
+@media (prefers-reduced-transparency:reduce){
+ #emi-night .glass{background:#f6fafb;border-color:#ccdadb;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media (prefers-reduced-motion:reduce){
+ #emi-night *,#emi-night *::before,#emi-night *::after{animation:none!important;transition:none!important}
+}
+@media (forced-colors:active){
+ button[aria-pressed=true],button[aria-current=true]{outline:3px solid Highlight;outline-offset:-3px}
 }
 </style>
+</head>
+<body>
+<div id="emi-night">
+  <div class="sky" aria-hidden="true">
+    <div class="aurora"></div>
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="silk" x1="0" y1="0" x2="0.55" y2="1">
+          <stop stop-color="white" stop-opacity=".44"/>
+          <stop offset="1" stop-color="white" stop-opacity=".01"/>
+        </linearGradient>
+        <path id="gleam" d="M0 -14Q1 -1 11 0Q1 1 0 14Q-1 1 -11 0Q-1 -1 0 -14" fill="white"/>
+      </defs>
+      <g fill="url(#silk)" stroke="#ffffff88" stroke-width="1.3">
+        <path d="M-120 476Q188 744 634 629T1560 135V980H-120Z"/>
+        <path d="M-120 800Q311 461 777 679T1570 449V980H-120Z" opacity=".64"/>
+      </g>
+      <g opacity=".88">
+        <use href="#gleam" x="116" y="245"/><use href="#gleam" x="808" y="154"/>
+        <use href="#gleam" x="890" y="589"/><use href="#gleam" x="222" y="707"/>
+        <use href="#gleam" transform="translate(128 223) scale(.48)"/>
+        <use href="#gleam" transform="translate(773 143) scale(.58)"/>
+        <use href="#gleam" transform="translate(1306 698) scale(.87)"/>
+        <use href="#gleam" transform="translate(946 211) scale(.55)"/>
+        <use href="#gleam" transform="translate(69 541) scale(.68)"/>
+      </g>
+    </svg>
+  </div>
+  <div class="layout">
+    <header>
+      <h1>
+        <span class="brand-icon">
+          <svg viewBox="0 0 42 40" aria-hidden="true"><path d="M5 5h5V1h4v4h14V1h4v4h5v4h3v18h-4v4H6v-4H2V9h3zM5 34h32v4H5z" fill="currentColor"/><path fill="#bdf8db" d="M8 11h26v14H8z"/><path d="M14 15h4v6h-4zm10 0h4v6h-4z" fill="currentColor"/></svg>
+        </span>
+        <b>EMI.EXE</b><span class="brand-title">七站夜行</span>
+      </h1>
+      <div class="preferences">
+        <button class="glass" data-do="solid" role="switch" aria-checked="false"><span>实色面板</span><i aria-hidden="true"></i></button>
+        <button class="glass" data-do="help" aria-label="操作指南" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M9.05 9a3 3 0 1 1 5 2.25C13 12.1 12 12.45 12 14m0 2.8v.1"/></svg><span>操作指南</span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="showcase" aria-label="三维展示">
+        <div class="viewport">
+          <canvas role="img" aria-label="三维模型" aria-describedby="gesture"></canvas>
+          <div class="notice glass" hidden role="alert"></div>
+        </div>
+        <div class="tools glass" role="group" aria-label="视角控制">
+          <button data-do="orbit" aria-label="自动旋转" aria-pressed="false">
+            <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.3 13c-3-4 2.3-7.3 8.7-7.3 5.7 0 10 2.7 10 6.1 0 2.9-4.1 5.6-9.5 5.7M3.8 9.4l-.2 4.3-3.3-2.1M15 14l-3.5 3.5L15 21"/><path d="m10.8 9.4 3.5 2.1-3.5 2.1z" fill="currentColor"/></svg>
+            <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12m7-12v12" stroke-width="3.4"/></svg>
+            <span>自动旋转</span>
+          </button>
+          <div class="zoom">
+            <button data-do="minus" aria-label="缩小"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <button data-do="fit" aria-label="还原视角和大小">100%</button>
+            <button data-do="plus" aria-label="放大"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+          </div>
+          <button data-do="reset" aria-label="还原视角" title="还原视角"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M4 15v5h5"/><circle cx="12" cy="12" r="3.25"/></svg></button>
+        </div>
+      </section>
+      <aside class="glass" aria-labelledby="subject">
+        <div class="navhead">
+          <div class="station"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="4"/><path d="M4 12h16M7 19l-1 2m11-2 1 2M8 15.5h1m6 0h1M10 6h4"/></svg><span class="where"></span></div>
+          <div class="steps">
+            <button data-do="prev" aria-label="上一站" title="上一站"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+            <button data-do="next" aria-label="下一站" title="下一站"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <div class="text" aria-live="polite" aria-atomic="true">
+          <h2 id="subject"></h2>
+          <div class="episode"></div>
+          <p class="tale"></p>
+        </div>
+        <div class="cast" role="group" aria-label="查看全景或居民">
+          <button data-model="0"><img alt=""><span></span></button>
+          <button data-model="1"><img alt=""><span></span></button>
+          <button data-model="2"><img alt=""><span></span></button>
+        </div>
+        <div class="savebar">
+          <button data-do="save">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+            <span>下载当前模型</span><small>GLB</small>
+          </button>
+        </div>
+      </aside>
+    </main>
+    <nav class="glass" aria-label="七站夜行路线"></nav>
+  </div>
+  <p class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+  <dialog class="glass" aria-labelledby="guide">
+    <div class="dialog-title">
+      <h2 id="guide">操作指南</h2>
+      <form method="dialog"><button aria-label="关闭操作指南" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    </div>
+    <dl>
+      <dt>切换站点</dt><dd>点下方站名或上一站、下一站箭头。选中的站点会高亮，画面切回该站全景，故事同步更新。</dd>
+      <dt>查看居民</dt><dd>点场景里的居民或头像，对应头像会打勾，画面切到单人模型和档案。点「全景」或再点一次模型即可返回。</dd>
+      <dt>调整视角</dt><dd id="gesture">拖动旋转，右键拖动平移，滚轮或双指缩放。点击百分比或复位图标恢复初始视角。自动旋转时，拖动即可暂停。</dd>
+      <dt>下载模型</dt><dd>选好全景或居民，再点下载。按钮显示「正在生成模型…」时请稍候。看到「已发起下载」后，可在浏览器下载列表中查看 GLB 文件。</dd>
+      <dt>键盘操作</dt><dd>左右方向键换站，+ 和 − 缩放，0 复位。按 Esc 关闭指南或返回全景。</dd>
+      <dt>显示偏好</dt><dd>打开「实色面板」可关闭玻璃效果。系统要求减少透明度时会自动启用实色，减少动态效果时会取消过渡动画。</dd>
+    </dl>
+  </dialog>
+</div>
 <script>/*
 The MIT License
 
@@ -5733,9 +5986,56 @@ const bios=[
  ['鼠标鼠','「今天按一只算。」\n咔哒咬住路径线就能找到最后一个文件夹。查票时，它总会把动物和设备两张工牌一起递出去。']
 ];
 const choices=[...root.querySelectorAll('[data-model]')],nav=$('nav');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const opaque=matchMedia('(prefers-reduced-transparency: reduce)');
+const unsupported=!CSS.supports('backdrop-filter','blur(1px)')&&!CSS.supports('-webkit-backdrop-filter','blur(1px)');
+const guide=$('dialog'),solid=btn('solid');
+let manualSolid=false,feedbackTimer;
+try{manualSolid=localStorage.getItem('emi-night.solid')==='yes'}catch{}
+function announce(text){
+ const word=$('.feedback');
+ clearTimeout(feedbackTimer);word.textContent=text;
+ feedbackTimer=setTimeout(()=>word.textContent='',2500);
+}
+function setSurface(){
+ const locked=opaque.matches||unsupported;
+ const enabled=locked||manualSolid;
+ root.classList.toggle('solid',enabled);
+ solid.setAttribute('aria-checked',String(enabled));
+ solid.setAttribute('aria-disabled',String(locked));
+ solid.title=unsupported?'浏览器使用实色面板':opaque.matches?'系统已开启减少透明度':'切换实色与磨砂面板';
+}
+solid.onclick=()=>{
+ if(opaque.matches||unsupported){announce(solid.title);return}
+ manualSolid=!manualSolid;
+ try{localStorage.setItem('emi-night.solid',manualSolid?'yes':'no')}catch{}
+ setSurface();announce(manualSolid?'已切换为实色面板':'已切换为磨砂面板');
+};
+setSurface();
+opaque.addEventListener('change',setSurface);
+btn('help').onclick=()=>{if(renderer&&spin)spinTo(false);guide.showModal();guide.scrollTop=0};
+guide.addEventListener('click',e=>{
+ if(e.target!==guide)return;
+ const b=guide.getBoundingClientRect();
+ if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)guide.close();
+});
+const glyphs=[
+ '<rect x="3" y="4" width="22" height="16" rx="3"/><path d="M3 9h22M7 6.5h.2m3 0h.2M10 23h6m-3-3v3"/><path d="m18 14 9 5-4 1.1-1.3 4.7z" fill="currentColor"/>',
+ '<path d="M10 3h8m-6 0v7L4.6 21.5A2.3 2.3 0 0 0 6.5 25h15a2.3 2.3 0 0 0 1.9-3.5L16 10V3M9 15h10"/><circle cx="11" cy="20" r="1"/><path d="M16.5 18.5h.1M21 8h4m-2-2v4"/>',
+ '<circle cx="14" cy="14" r="9"/><path d="M20 7.4c3-.5 5.5-.2 6 1 1 2.8-5.9 7.2-10 9.1C9.2 20.6 3 21.6 2 19c-.5-1.3 1.1-3.3 3-5M4.5 4.5h4.1M6.55 2.45v4.1"/>',
+ '<path d="M5 14v10h18V14M3 11l2-7h18l2 7a2.75 2.75 0 0 1-5.5 0 2.75 2.75 0 0 1-5.5 0 2.75 2.75 0 0 1-5.5 0A2.75 2.75 0 0 1 3 11ZM8.5 11 10 4m4 7V4m5.5 7L18 4M9 24v-7h5v7m3-6h3"/>',
+ '<path d="M6 14C1 11 3 6 8 5c2.5-1 9.5-1 12 0 5 1 7 6 2 9v8c0 1.2-1 2-2 2H8c-1 0-2-.8-2-2zM18.5 14H10m3.5-3.5L10 14l3.5 3.5"/>',
+ '<path d="m11 3-6 9h3l-6 8h17l-6-8h3zM10.5 20v5m8.5-4h7l-4-6h2l-3.8-6-2.4 4m3 8v4M24 3a3 3 0 1 1-4.5 0 2.7 2.7 0 0 0 4.5 0Z"/>',
+ '<rect x="3" y="5" width="22" height="5" rx="1.3"/><path d="M5 10v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V10M10.5 14h7M14 17v4m-2-2 2 2 2-2"/>'
+];
 let renderer;
 try{renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:true})}
-catch(e){$('.notice').hidden=false;$('.notice').textContent='请使用支持 WebGL 的 Chrome 或 Edge 打开图鉴。';return}
+catch(e){
+ root.classList.add('unavailable');
+ $('.notice').hidden=false;
+ $('.notice').textContent='无法加载三维图鉴。请在浏览器中开启硬件加速并重启，或换用支持 WebGL 的设备打开。';
+ return;
+}
 const scene=new T.Scene(),cam=new T.OrthographicCamera(-7,7,5,-5,.1,125);
 const sun=new T.DirectionalLight(0xfff2e1,2.07);
 sun.position.set(4,10,6);sun.castShadow=true;
@@ -5747,7 +6047,7 @@ scene.add(new T.HemisphereLight(0xfffefd,0xeddbda,1.77),sun,edge);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate=false;
 const library=new Map(),thumbs=new Map(),ray=new T.Raycaster();
-let station=0,slot=0,active,base,spin=false,angle=0,pitch=0,zoom=1,dx=0,dy=0,frame=0,last=0,pending;
+let station=0,slot=0,active,spin=false,angle=0,pitch=0,zoom=1,dx=0,dy=0,frame=0,last=0,pending;
 const limit=(n,a,b)=>Math.min(b,Math.max(a,n));
 function get(i,k){
   const id=i*3+k;
@@ -5792,8 +6092,39 @@ function loop(now){
   draw();if(spin)redraw();
 }
 function redraw(){if(!frame)frame=requestAnimationFrame(loop)}
-function spinTo(value){spin=value;btn('orbit').setAttribute('aria-pressed',String(spin));last=performance.now();redraw()}
-function refreshZoom(){btn('fit').textContent=Math.round(zoom*100)+'%'}
+function spinTo(value){
+ spin=value;
+ const control=btn('orbit');
+ control.setAttribute('aria-pressed',String(value));
+ control.querySelector('span').textContent=value?'暂停旋转':'自动旋转';
+ control.title=value?'暂停旋转':'自动旋转';
+ last=performance.now();redraw();
+}
+const transitions=new Map();
+function transition(element,keyframes,duration){
+ transitions.get(element)?.cancel();
+ if(reduced.matches||!element.animate)return;
+ const animation=element.animate(keyframes,{duration,easing:'cubic-bezier(.22,.74,.22,1)'});
+ transitions.set(element,animation);
+ animation.onfinish=()=>{if(transitions.get(element)===animation)transitions.delete(element)};
+}
+function reveal(switched){
+ transition(canvas,[{opacity:.18,transform:'translateY(9px)'},{opacity:1,transform:'none'}],310);
+ transition($('.text'),[{opacity:.1,transform:'translateY(8px)'},{opacity:1,transform:'none'}],260);
+ if(switched){
+  for(const item of choices)transition(item.querySelector('img'),[{opacity:.2},{opacity:1}],240);
+  transition($('.aurora'),[{opacity:.15},{opacity:.74}],370);
+ }
+}
+reduced.addEventListener('change',()=>{
+ if(reduced.matches){for(const animation of transitions.values())animation.cancel();transitions.clear();spinTo(false)}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&spin)spinTo(false)});
+function refreshZoom(){
+ const amount=Math.round(zoom*100)+'%';
+ btn('fit').textContent=amount;btn('fit').setAttribute('aria-label','当前缩放 '+amount+'，点击还原视角');
+ btn('minus').disabled=zoom<=.52;btn('plus').disabled=zoom>=3.6;
+}
 function reset(){
   spinTo(false);angle=active.yaw;pitch=active.tilt;zoom=1;dx=dy=0;refreshZoom();draw();
 }
@@ -5812,29 +6143,50 @@ function saveView(){
   },200);
 }
 function show(i,k=0,remember=true){
+  const switched=station!==(i+7)%7,changed=switched||k!==slot;
   station=(i+7)%7;slot=k;
   const n=station,j=2*n+k-1,item=entries[n];
   root.style.setProperty('--base',item[2]);root.style.setProperty('--accent',item[3]);
-  $('.where').textContent=nums(n+1)+' / 07';
-  $('.episode').textContent=k?'NO. '+nums(j+1)+'  ·  '+bios[j][0]:'EP. '+nums(n+1)+'  ·  '+item[0];
+  $('.where').textContent='第 '+nums(n+1)+' 站  /  07';
+  $('.episode').textContent=k?'NO. '+nums(j+1)+'  ·  '+bios[j][0]:item[0];
   $('h2').textContent=k?E.cast[j]:E.sites[n];
-  $('.tale').textContent=k?bios[j][1]:item[1];$('.tale').style.whiteSpace='pre-line';
+  $('.tale').textContent=k?bios[j][1]:item[1];
+  canvas.setAttribute('aria-label',E.sites[n]+' · '+(k?E.cast[j]+' 的三维模型':'三维全景，居民有'+E.cast[2*n]+'和'+E.cast[2*n+1]));
+  btn('save').setAttribute('aria-label','下载'+$('h2').textContent+'的 GLB 模型');
   Array.from(nav.children).forEach((b,l)=>b.setAttribute('aria-current',String(l===n)));
   choices.forEach((b,l)=>{
     b.setAttribute('aria-pressed',String(l===k));b.querySelector('span').textContent=l?E.cast[2*n+l-1]:'全景';
     const source=preview(n,l);if(b.querySelector('img').src!==source)b.querySelector('img').src=source;
   });
   replace(get(n,k));reset();
-  if(remember)saveView();
+  if(remember){
+    if(changed)reveal(switched);
+    saveView();
+  }
+}
+// Keep compound station names readable when the route wraps on small screens.
+const prefixes=['桌面','无用生物','宇宙打工人','星期八','退格','睡眠模式','回收站'];
+function selectFromPanel(event,i,k=0){
+  show(i,k);
+  const stage=$('.viewport');
+  if(event.detail && matchMedia('(max-width:879px)').matches && stage.getBoundingClientRect().top < 0){
+    stage.scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
+  }
 }
 E.sites.forEach((name,i)=>{
   const b=document.createElement('button');
-  b.innerHTML='<b>'+nums(i+1)+'</b><span>'+name+'</span>';b.setAttribute('aria-label',name);
-  b.onclick=()=>show(i);nav.appendChild(b);
+  b.innerHTML='<svg viewBox="0 0 28 28" aria-hidden="true">'+glyphs[i]+'</svg><span></span>';
+  const split=prefixes[i].length;
+  for(const text of [name.slice(0,split),name.slice(split)]){
+    const part=document.createElement('span');
+    part.textContent=text;b.lastElementChild.appendChild(part);
+  }
+  b.setAttribute('aria-label','第 '+(i+1)+' 站，'+name);
+  b.onclick=e=>selectFromPanel(e,i);nav.appendChild(b);
 });
-choices.forEach((b,k)=>b.onclick=()=>show(station,k));
-btn('next').onclick=()=>show(station+1);btn('prev').onclick=()=>show(station-1);
-btn('reset').onclick=btn('fit').onclick=()=>{reset();saveView()};
+choices.forEach((b,k)=>b.onclick=e=>selectFromPanel(e,station,k));
+btn('next').onclick=e=>selectFromPanel(e,station+1);btn('prev').onclick=e=>selectFromPanel(e,station-1);
+btn('reset').onclick=btn('fit').onclick=()=>{reset();saveView();announce('已还原视角 · 100%')};
 btn('orbit').onclick=()=>spinTo(!spin);
 function magnify(f,x=0,y=0){
   const value=limit(zoom*f,.52,3.6),ratio=value/zoom;
@@ -5843,13 +6195,19 @@ function magnify(f,x=0,y=0){
 }
 btn('minus').onclick=()=>magnify(1/1.22);btn('plus').onclick=()=>magnify(1.22);
 btn('save').onclick=async()=>{
-  const obj=active.o,button=btn('save');button.disabled=true;
+  const obj=active.o,button=btn('save'),label=button.querySelector('span');
+  button.disabled=true;button.setAttribute('aria-busy','true');label.textContent='正在生成模型…';
   try{
     const file=await new GLTFExporter().parseAsync(obj,{binary:true});
     const a=document.createElement('a');a.download='EMI.EXE_'+obj.name+'.glb';
     a.href=URL.createObjectURL(new Blob([file],{type:'model/gltf-binary'}));a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-  }finally{button.disabled=false}
+    announce('已发起下载 · '+obj.name+'.glb');
+  }catch{
+    announce('模型生成失败，请重试或刷新页面');
+  }finally{
+    button.disabled=false;button.removeAttribute('aria-busy');label.textContent='下载当前模型';
+  }
 };
 const fingers=new Map();
 function relative(e){
@@ -5904,8 +6262,8 @@ function release(e){
   saveView();
 }
 canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=release;
-root.addEventListener('keydown',e=>{
- if(e.altKey||e.ctrlKey||e.metaKey)return;
+document.addEventListener('keydown',e=>{
+ if(guide.open||e.altKey||e.ctrlKey||e.metaKey||e.defaultPrevented)return;
  const actions={ArrowLeft:'prev',ArrowRight:'next','+':'plus','=':'plus','-':'minus','0':'fit'};
  if(actions[e.key]){e.preventDefault();btn(actions[e.key]).click()}
  if(e.key==='Escape')show(station);
